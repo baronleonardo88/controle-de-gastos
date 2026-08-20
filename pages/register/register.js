@@ -1,3 +1,15 @@
+const form = {
+    confirmPassword: () => document.getElementById('confirmPassword'),
+    confirmPasswordDoesntMatchError: () => document.getElementById('password-doesnt-match-error'),
+    email: () => document.getElementById('email'),
+    emailInvalidError: () => document.getElementById('email-invalid-error'),
+    emailRequiredError: () => document.getElementById('email-required-error'),
+    password: () => document.getElementById('password'),
+    passwordMinLengthError: () => document.getElementById('password-min-length-error'),
+    passwordRequiredError: () => document.getElementById('password-required-error'),
+    registerButton: () => document.getElementById('register-button')
+}
+
 firebase.auth().onAuthStateChanged(user => {
     if (user) {
         window.location.href = "../home/home.html";
@@ -80,16 +92,4 @@ function isFormValid() {
     }
 
     return true;
-}
-
-const form = {
-    confirmPassword: () => document.getElementById('confirmPassword'),
-    confirmPasswordDoesntMatchError: () => document.getElementById('password-doesnt-match-error'),
-    email: () => document.getElementById('email'),
-    emailInvalidError: () => document.getElementById('email-invalid-error'),
-    emailRequiredError: () => document.getElementById('email-required-error'),
-    password: () => document.getElementById('password'),
-    passwordMinLengthError: () => document.getElementById('password-min-length-error'),
-    passwordRequiredError: () => document.getElementById('password-required-error'),
-    registerButton: () => document.getElementById('register-button')
 }
